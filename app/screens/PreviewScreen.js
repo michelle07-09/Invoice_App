@@ -1,0 +1,208 @@
+import React from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import * as MailComposer from 'expo-mail-composer';
+import { theme } from '../theme';
+import { formatCurrency, getSymbol } from '../utils/currency';
+import { saveInvoices } from '../utils/storage';
+
+export default function PreviewScreen({ route }) {
+  const { invoices, setInvoices, currentInvoice, setCurrentInvoice } = route.params;
+  const d = currentInvoice;
+
+  if (!d) {
+    return (
+      <View style={[s.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <Text style={{ color: theme.text3, fontSize: 16 }}>No invoice to preview.</Text>
+        <Text style={{ color: theme.text3, fontSize: 13, marginTop: 4 }}>Go to Editor and save an invoice first.</Text>
+      </View>
+    );
+  }
+
+  const fmt = (n) => formatCurrency(n, d.currency);
+
+  const exportPDF = async () => {
+    const rows = (d.items || []).map(i =>
+      `<tr><td>${i.desc || '—'}</td><td style="text-align:right">${i.qty}</td><td style="text-align:right">${fmt(parseFloat(i.price) || 0)}</td><td style="text-align:right;font-weight:600">${fmt((parseFloat(i.qty) || 0) * (parseFloat(i.price) || 0))}</td></tr>`
+    ).join('');
+
+    const html = `<html><head><meta charset="UTF-8"><style>
+      body{font-family:Helvetica,Arial,sans-serif;padding:40px;color:#1a1a2e;font-size:14px}
+      .header{display:flex;justify-content:space-between;border-bottom:2px solid #eee;padding-bottom:20px;margin-bottom:24px}
+      .brand{font-size:24px;font-weight:700;color:#0d0f14}.brand span{color:#c9a84c}
+      .inv-num{font-size:28px;font-weight:700;text-align:right;color:#1a1a2e}
+      .meta{font-size:12px;color:#999;text-align:right;margin-top:4px}
+      .parties{display:flex;gap:40px;margin-bottom:24px}
+      .party{flex:1}.lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#c9a84c;font-weight:600;margin-bottom:4px}
+      .name{font-weight:600;font-size:14px;margin-bottom:2px}.detail{font-size:13px;color:#666;line-height:1.5}
+      table{width:100%;border-collapse:collapse;margin-bottom:24px}
+      th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#aaa;font-weight:600;padding:0 0 8px;border-bottom:1px solid #e0e0e0;text-align:left}
+      th:not(:first-child){text-align:right}
+      td{padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:13px;color:#333}td:not(:first-child){text-align:right}
+      .totals{text-align:right;margin-bottom:24px}
+      .tot-row{display:flex;justify-content:flex-end;gap:40px;padding:4px 0;font-size:13px;color:#666}
+      .tot-row .v{font-weight:500;color:#333;min-width:120px;text-align:right}
+      .grand{display:flex;justify-content:flex-end;gap:40px;border-top:2px solid #0d0f14;padding-top:12px;margin-top:8px}
+      .grand .l{font-weight:700;font-size:15px;color:#0d0f14}.grand .v{font-size:22px;font-weight:700;color:#0d0f14;min-width:120px;text-align:right}
+      .footer{border-top:1px solid #f0f0f0;padding-top:16px;font-size:12px;color:#bbb;margin-top:24px}
+      .tax-note{background:#fff8e6;border:1px solid #f0d060;color:#9a7014;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px}
+    </style></head><body>
+      <div class="header"><div><div class="brand">Invoice<span>Flow</span></div><div style="font-size:12px;color:#999;margin-top:4px">${d.fromName || ''}</div></div>
+      <div><div class="inv-num">${d.number || 'INV-001'}</div><div class="meta">Issued: ${d.date} · Due: ${d.due}</div></div></div>
+      ${d.taxRate > 0 ? `<div class="tax-note">🛡 ${d.taxName} ${d.taxRate}% auto-applied</div>` : ''}
+      <div class="parties"><div class="party"><div class="lbl">From</div><div class="name">${d.fromName || '—'}</div><div class="detail">${d.fromEmail || ''}<br>${d.fromAddress || ''}</div></div>
+      <div class="party"><div class="lbl">Bill To</div><div class="name">${d.toName || '—'}</div><div class="detail">${d.toEmail || ''}<br>${d.toAddress || ''}</div></div></div>
+      <table><thead><tr><th style="width:45%">Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="totals"><div class="tot-row"><span class="l">Subtotal</span><span class="v">${fmt(d.sub)}</span></div>
+      ${d.taxRate > 0 ? `<div class="tot-row"><span class="l">${d.taxName} (${d.taxRate}%)</span><span class="v">${fmt(d.tax)}</span></div>` : ''}
+      ${d.disc > 0 ? `<div class="tot-row"><span class="l">Discount</span><span class="v" style="color:#2a9d60">−${fmt(d.disc)}</span></div>` : ''}
+      <div class="grand"><span class="l">Total Due</span><span class="v">${fmt(d.total)}</span></div></div>
+      ${d.notes ? `<div class="footer"><strong style="color:#666">Notes:</strong> ${d.notes}</div>` : ''}
+      <div class="footer" style="margin-top:16px">Generated by InvoiceFlow AI</div>
+    </body></html>`;
+
+    try {
+      const { uri } = await Print.printToFileAsync({ html, base64: false });
+      await Sharing.shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
+    } catch (e) {
+      Alert.alert('Error', 'Failed to generate PDF: ' + e.message);
+    }
+  };
+
+  const sendEmail = async () => {
+    const sym = getSymbol(d.currency);
+    const totalStr = ['IDR', 'JPY', 'KRW', 'VND'].includes(d.currency) ? Math.round(d.total).toLocaleString('id-ID') : d.total?.toFixed(2);
+    const body = `Halo ${d.toName || ''},\n\nTerlampir invoice ${d.number} dengan detail:\n\n• Total: ${sym}${totalStr}\n• Tanggal terbit: ${d.date}\n• Jatuh tempo: ${d.due}\n${d.taxRate > 0 ? `• ${d.taxName} ${d.taxRate}% sudah termasuk\n` : ''}\n${d.notes || 'Mohon pembayaran sebelum tanggal jatuh tempo.'}\n\nTerima kasih,\n${d.fromName || ''}`;
+
+    try {
+      await MailComposer.composeAsync({
+        recipients: d.toEmail ? [d.toEmail] : [],
+        subject: `Invoice ${d.number} dari ${d.fromName || 'Kami'}`,
+        body,
+      });
+    } catch (e) {
+      Alert.alert('Error', 'Cannot open mail: ' + e.message);
+    }
+  };
+
+  const markPaid = async () => {
+    const updated = invoices.map(inv => inv.id === d.id ? { ...inv, status: 'paid' } : inv);
+    await saveInvoices(updated);
+    setInvoices(updated);
+    setCurrentInvoice({ ...d, status: 'paid' });
+    Alert.alert('✓', 'Marked as paid!');
+  };
+
+  return (
+    <ScrollView style={s.container} contentContainerStyle={{ paddingBottom: 80 }}>
+      {/* Action buttons */}
+      <View style={s.actions}>
+        <TouchableOpacity style={s.btnGold} onPress={exportPDF}><Text style={s.btnText}>📄 Export PDF</Text></TouchableOpacity>
+        <TouchableOpacity style={s.btnAccent} onPress={sendEmail}><Text style={s.btnText}>✉️ Email</Text></TouchableOpacity>
+        <TouchableOpacity style={s.btnSuccess} onPress={markPaid}><Text style={s.btnTextDark}>✓ Paid</Text></TouchableOpacity>
+      </View>
+
+      {/* Invoice Preview Card */}
+      <View style={s.card}>
+        <View style={s.cardHeader}>
+          <View>
+            <Text style={s.brand}>Invoice<Text style={{ color: '#c9a84c' }}>Flow</Text></Text>
+            <Text style={s.fromSub}>{d.fromName || ''}</Text>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={s.invNum}>{d.number || 'INV-001'}</Text>
+            <Text style={s.dates}>Issued: {d.date}  ·  Due: {d.due}</Text>
+          </View>
+        </View>
+
+        {d.taxRate > 0 && (
+          <View style={s.taxNote}><Text style={s.taxNoteText}>🛡 {d.taxName} {d.taxRate}% auto-applied</Text></View>
+        )}
+
+        <View style={s.parties}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.lbl}>FROM</Text>
+            <Text style={s.name}>{d.fromName || '—'}</Text>
+            <Text style={s.detail}>{d.fromEmail || ''}{'\n'}{d.fromAddress || ''}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={s.lbl}>BILL TO</Text>
+            <Text style={s.name}>{d.toName || '—'}</Text>
+            <Text style={s.detail}>{d.toEmail || ''}{'\n'}{d.toAddress || ''}</Text>
+          </View>
+        </View>
+
+        {/* Table */}
+        <View style={s.tableHead}>
+          <Text style={[s.th, { flex: 2 }]}>Description</Text>
+          <Text style={[s.th, { flex: 0.5, textAlign: 'right' }]}>Qty</Text>
+          <Text style={[s.th, { flex: 1, textAlign: 'right' }]}>Price</Text>
+          <Text style={[s.th, { flex: 1, textAlign: 'right' }]}>Amount</Text>
+        </View>
+        {(d.items || []).map((item, i) => {
+          const itemSub = (parseFloat(item.qty) || 0) * (parseFloat(item.price) || 0);
+          return (
+            <View key={i} style={s.tableRow}>
+              <Text style={[s.td, { flex: 2 }]}>{item.desc || '—'}</Text>
+              <Text style={[s.td, { flex: 0.5, textAlign: 'right' }]}>{item.qty}</Text>
+              <Text style={[s.td, { flex: 1, textAlign: 'right' }]}>{fmt(parseFloat(item.price) || 0)}</Text>
+              <Text style={[s.td, { flex: 1, textAlign: 'right', fontWeight: '600' }]}>{fmt(itemSub)}</Text>
+            </View>
+          );
+        })}
+
+        {/* Totals */}
+        <View style={s.totals}>
+          <View style={s.totRow}><Text style={s.totLabel}>Subtotal</Text><Text style={s.totVal}>{fmt(d.sub)}</Text></View>
+          {d.taxRate > 0 && <View style={s.totRow}><Text style={s.totLabel}>{d.taxName} ({d.taxRate}%)</Text><Text style={s.totVal}>{fmt(d.tax)}</Text></View>}
+          {d.disc > 0 && <View style={s.totRow}><Text style={s.totLabel}>Discount</Text><Text style={[s.totVal, { color: '#2a9d60' }]}>−{fmt(d.disc)}</Text></View>}
+          <View style={s.grandRow}><Text style={s.grandLabel}>Total Due</Text><Text style={s.grandVal}>{fmt(d.total)}</Text></View>
+        </View>
+
+        {d.notes ? (
+          <View style={s.notesSec}>
+            <Text style={s.notesLabel}>Notes:</Text>
+            <Text style={s.notesText}>{d.notes}</Text>
+          </View>
+        ) : null}
+      </View>
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({
+  container: { flex: 1, backgroundColor: theme.ink, padding: 16 },
+  actions: { flexDirection: 'row', gap: 8, marginBottom: 16, flexWrap: 'wrap' },
+  btnGold: { backgroundColor: theme.gold, borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16, flex: 1 },
+  btnAccent: { backgroundColor: theme.accent, borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16, flex: 1 },
+  btnSuccess: { backgroundColor: theme.success, borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16, flex: 0.7 },
+  btnText: { color: '#fff', fontWeight: '600', fontSize: 13, textAlign: 'center' },
+  btnTextDark: { color: '#0d2e1e', fontWeight: '600', fontSize: 13, textAlign: 'center' },
+  card: { backgroundColor: '#fff', borderRadius: theme.radius, padding: 24, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 20, elevation: 10 },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 2, borderBottomColor: '#f0f0f0', paddingBottom: 16, marginBottom: 20 },
+  brand: { fontSize: 22, fontWeight: '700', color: '#0d0f14' },
+  fromSub: { fontSize: 12, color: '#999', marginTop: 2 },
+  invNum: { fontSize: 22, fontWeight: '700', color: '#1a1a2e', textAlign: 'right' },
+  dates: { fontSize: 11, color: '#999', textAlign: 'right', marginTop: 2 },
+  taxNote: { backgroundColor: '#fff8e6', borderWidth: 1, borderColor: '#f0d060', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 4, alignSelf: 'flex-start', marginBottom: 16 },
+  taxNoteText: { color: '#9a7014', fontSize: 11, fontWeight: '600' },
+  parties: { flexDirection: 'row', gap: 20, marginBottom: 20 },
+  lbl: { fontSize: 10, textTransform: 'uppercase', letterSpacing: 1, color: '#c9a84c', fontWeight: '600', marginBottom: 4 },
+  name: { fontWeight: '600', fontSize: 14, color: '#0d0f14', marginBottom: 2 },
+  detail: { fontSize: 12, color: '#666', lineHeight: 18 },
+  tableHead: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#e0e0e0', paddingBottom: 8, marginBottom: 4 },
+  th: { fontSize: 10, textTransform: 'uppercase', letterSpacing: 1, color: '#aaa', fontWeight: '600' },
+  tableRow: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#f5f5f5', paddingVertical: 10 },
+  td: { fontSize: 13, color: '#333' },
+  totals: { alignItems: 'flex-end', marginTop: 16 },
+  totRow: { flexDirection: 'row', justifyContent: 'space-between', width: 220, paddingVertical: 4 },
+  totLabel: { fontSize: 13, color: '#666' },
+  totVal: { fontSize: 13, fontWeight: '500', color: '#333' },
+  grandRow: { flexDirection: 'row', justifyContent: 'space-between', width: 220, borderTopWidth: 2, borderTopColor: '#0d0f14', paddingTop: 12, marginTop: 8 },
+  grandLabel: { fontSize: 15, fontWeight: '700', color: '#0d0f14' },
+  grandVal: { fontSize: 20, fontWeight: '700', color: '#0d0f14' },
+  notesSec: { borderTopWidth: 1, borderTopColor: '#f0f0f0', paddingTop: 16, marginTop: 20 },
+  notesLabel: { fontSize: 12, fontWeight: '600', color: '#666', marginBottom: 4 },
+  notesText: { fontSize: 12, color: '#999', lineHeight: 18 },
+});

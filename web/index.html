@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoiceFlow — AI-Powered Invoice Builder for Freelancers & Agencies</title>
+    <meta name="description"
+        content="Create professional invoices in seconds with AI-powered tax advisory, smart pricing suggestions, and beautiful PDF exports. Built for Indonesian freelancers and global agencies.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <svg viewBox="0 0 20 20">
+                        <path
+                            d="M4 2h12a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1zm1 3v2h10V5H5zm0 4v2h10V9H5zm0 4v2h6v-2H5z"
+                            fill="#fff" />
+                    </svg>
+                </div>
+                <span class="nav-logo-text">Invoice<span>Flow</span></span>
+                <span class="nav-badge">AI v2</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+            </div>
+            <div class="nav-cta">
+                <a href="../app/index.html" class="btn btn-gold" id="nav-launch-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Launch App
+                </a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                AI-Powered Invoice Builder
+            </div>
+            <h1 class="hero-title">
+                Create <span class="gold-text">Beautiful Invoices</span><br>
+                in Seconds, Not Hours
+            </h1>
+            <p class="hero-subtitle">
+                InvoiceFlow combines stunning design with AI intelligence — automatic tax calculations,
+                smart pricing suggestions, and professional PDF exports. Built for freelancers and agencies
+                who want to get paid faster.
+            </p>
+            <div class="hero-actions">
+                <a href="../app/index.html" class="btn btn-gold btn-lg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Start Creating — It's Free
+                </a>
+                <a href="#features" class="btn btn-glass btn-lg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+                    </svg>
+                    See Features
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="20">20+</span>
+                    <span class="stat-label">Countries Supported</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="8">8</span>
+                    <span class="stat-label">Currencies</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Free Invoices</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Invoice Preview -->
+        <div class="hero-preview">
+            <div class="preview-card">
+                <div class="preview-card-header">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title-bar">InvoiceFlow — INV-2024-001</span>
+                </div>
+                <div class="preview-card-body">
+                    <div class="preview-row-top">
+                        <div>
+                            <div class="prev-brand-mini">Invoice<span>Flow</span></div>
+                            <div class="prev-from">Acme Creative Studio</div>
+                        </div>
+                        <div class="prev-inv-num">INV-2024-001</div>
+                    </div>
+                    <div class="preview-table-mini">
+                        <div class="ptr-head"><span>Description</span><span>Amount</span></div>
+                        <div class="ptr-row"><span>UI/UX Design — Mobile App</span><span class="gold-text">Rp
+                                15,000,000</span></div>
+                        <div class="ptr-row"><span>Frontend Development</span><span class="gold-text">Rp
+                                25,000,000</span></div>
+                        <div class="ptr-row"><span>Brand Identity Package</span><span class="gold-text">Rp
+                                8,000,000</span></div>
+                    </div>
+                    <div class="preview-total-mini">
+                        <span>Total Due</span>
+                        <span class="prev-total-val">Rp 53,280,000</span>
+                    </div>
+                    <div class="preview-tax-mini">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        PPN 11% auto-applied
+                    </div>
+                </div>
+            </div>
+            <div class="preview-float-badge badge-ai">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                AI Tax Calculated
+            </div>
+            <div class="preview-float-badge badge-pdf">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                PDF Ready
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Everything You Need to <span class="gold-text">Get Paid</span></h2>
+                <p class="section-subtitle">Powerful tools wrapped in a beautiful dark interface, designed for
+                    professionals.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card feature-highlight">
+                    <div class="feature-icon icon-ai">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </div>
+                    <h3>AI Tax Advisor</h3>
+                    <p>Automatic tax calculations for 20+ countries. PPN, GST, VAT, Sales Tax — our AI handles the
+                        complexity so you don't have to.</p>
+                    <div class="feature-tag">AI-Powered</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-price">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+                        </svg>
+                    </div>
+                    <h3>Smart Pricing</h3>
+                    <p>AI suggests market-competitive rates based on your service type, experience level, and regional
+                        benchmarks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-pdf">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="M12 18v-6M9 15l3 3 3-3" />
+                        </svg>
+                    </div>
+                    <h3>PDF Export</h3>
+                    <p>Generate stunning, professional PDF invoices with one click. Custom branding, clean typography,
+                        tax details included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-globe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                        </svg>
+                    </div>
+                    <h3>Multi-Currency</h3>
+                    <p>Support for IDR, USD, EUR, GBP, SGD, AUD, JPY, MYR and more. Auto-format numbers with proper
+                        locale settings.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-mail">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </div>
+                    <h3>Email Integration</h3>
+                    <p>Auto-generate professional email templates in Indonesian or English. One click to open your mail
+                        client with everything pre-filled.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-shield">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3>Privacy First</h3>
+                    <p>All data stays in your browser using localStorage. No servers, no accounts, no data mining. Your
+                        invoices are truly yours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">How It Works</span>
+                <h2 class="section-title">Three Steps to <span class="gold-text">Professional Invoices</span></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h3>Fill Your Details</h3>
+                    <p>Enter your business info, client details, and line items. Our smart forms auto-detect tax rules
+                        based on the client's country.</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="24" viewBox="0 0 40 24">
+                        <path d="M0 12h32M28 6l8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h3>AI Enhances It</h3>
+                    <p>Let AI suggest prices, calculate taxes, and generate professional payment terms — all tailored to
+                        your specific transaction.</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="24" viewBox="0 0 40 24">
+                        <path d="M0 12h32M28 6l8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h3>Export & Send</h3>
+                    <p>Preview your beautiful invoice, export to PDF, or send directly via email. Track payment status
+                        from your dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Pricing</span>
+                <h2 class="section-title">Simple & <span class="gold-text">Transparent</span></h2>
+                <p class="section-subtitle">No hidden fees, no surprises. Start free and stay free.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="price-tier">Free</div>
+                    <div class="price-amount">
+                        <span class="price-currency">Rp</span>
+                        <span class="price-value">0</span>
+                        <span class="price-period">/forever</span>
+                    </div>
+                    <p class="price-desc">Everything you need to create professional invoices.</p>
+                    <ul class="price-features">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Unlimited invoices</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> PDF export</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Auto tax calculation</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> 20+ country tax rules</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Multi-currency support</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Email integration</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> CSV export</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Custom logo upload</li>
+                    </ul>
+                    <a href="../app/index.html" class="btn btn-gold btn-block">Get Started Free</a>
+                </div>
+                <div class="price-card price-card-pro">
+                    <div class="price-popular">Most Popular</div>
+                    <div class="price-tier">Pro</div>
+                    <div class="price-amount">
+                        <span class="price-currency">Rp</span>
+                        <span class="price-value">0</span>
+                        <span class="price-period">/also free 😉</span>
+                    </div>
+                    <p class="price-desc">Yes, everything is free. We believe in empowering creators.</p>
+                    <ul class="price-features">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> All Free features</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> AI Tax Advisor</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> AI Price Suggestions</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> AI Notes Generator</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Payment link support</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Status tracking</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Lifetime updates</li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Open source ❤️</li>
+                    </ul>
+                    <a href="../app/index.html" class="btn btn-ai btn-block">Launch InvoiceFlow AI</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Testimonials</span>
+                <h2 class="section-title">Loved by <span class="gold-text">Creators</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"InvoiceFlow simplified my freelance workflow. The auto-tax feature for cross-border invoices
+                        saved me hours of research!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RA</div>
+                        <div>
+                            <strong>Rina Aditya</strong>
+                            <span>UI/UX Designer, Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"The AI pricing suggestions helped me confidently quote my web development projects. The PDF
+                        output looks incredibly professional."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">BK</div>
+                        <div>
+                            <strong>Budi Kurniawan</strong>
+                            <span>Full Stack Developer, Bandung</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Finally an invoice tool that understands Indonesian tax rules! PPN auto-calculation is a
+                        lifesaver for my agency."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SM</div>
+                        <div>
+                            <strong>Sarah Melinda</strong>
+                            <span>Creative Agency Owner, Surabaya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-glow"></div>
+                <h2>Ready to Create Your First Invoice?</h2>
+                <p>Join thousands of freelancers and agencies who trust InvoiceFlow for professional invoicing.</p>
+                <a href="../app/index.html" class="btn btn-gold btn-lg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Launch InvoiceFlow — Free Forever
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="nav-logo" style="text-decoration:none">
+                        <div class="nav-logo-icon">
+                            <svg viewBox="0 0 20 20">
+                                <path
+                                    d="M4 2h12a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1zm1 3v2h10V5H5zm0 4v2h10V9H5zm0 4v2h6v-2H5z"
+                                    fill="#fff" />
+                            </svg>
+                        </div>
+                        <span class="nav-logo-text">Invoice<span>Flow</span></span>
+                    </div>
+                    <p class="footer-desc">AI-powered invoice builder for modern professionals.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#how-it-works">How It Works</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="../app/index.html">Launch App</a>
+                        <a href="#testimonials">Testimonials</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 InvoiceFlow. Built with ❤️ for Indonesian creators and global professionals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
